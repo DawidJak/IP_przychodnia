@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 02, 2026 at 12:35 PM
+-- Generation Time: Dec 06, 2026 at 06:00 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -31,7 +31,7 @@ CREATE TABLE `Pacjent` (
   `idPacjent` int(11) NOT NULL,
   `Imie` varchar(45) DEFAULT NULL,
   `Nazwisko` varchar(45) DEFAULT NULL,
-  `PESEL` int(11) DEFAULT NULL
+  `PESEL` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
@@ -39,15 +39,9 @@ CREATE TABLE `Pacjent` (
 --
 
 INSERT INTO `Pacjent` (`idPacjent`, `Imie`, `Nazwisko`, `PESEL`) VALUES
-(5, 'Ada', 'JagieÅ‚Å‚o', 123123),
-(6, 'das', 'as', 213),
-(7, 'rea', 'ads', 789),
-(8, 'rea', 'ads', 789),
-(9, 'dasq', 'asd', 213231),
-(10, 'dasq', 'asd', 213231),
-(11, 'das', 'das', 231),
-(12, 'das', 'das', 231),
-(13, 'dasq', 'das2', 4322);
+(48, 'daswa', 'dass', 421),
+(50, '', '', 0),
+(51, 'dasq', 'rqw', 43212);
 
 -- --------------------------------------------------------
 
@@ -85,6 +79,13 @@ CREATE TABLE `Producent` (
   `nrTelefonu` varchar(12) DEFAULT NULL,
   `stronaInternetowa` varchar(45) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `Producent`
+--
+
+INSERT INTO `Producent` (`idProducent`, `nazwa`, `nrTelefonu`, `stronaInternetowa`) VALUES
+(1, 'House', '568', 'House.md');
 
 -- --------------------------------------------------------
 
@@ -157,7 +158,7 @@ CREATE TABLE `Skierowanie` (
 
 CREATE TABLE `Wizyta` (
   `Pracownik_nrIdentyfikacji` int(11) NOT NULL,
-  `poczatekWizyty` timestamp NULL DEFAULT NULL,
+  `poczatekWizyty` datetime DEFAULT NULL,
   `koniecWizyty` timestamp NULL DEFAULT NULL,
   `Pacjent_idPacjent` int(11) NOT NULL,
   `idWizyty` int(11) NOT NULL
@@ -168,17 +169,19 @@ CREATE TABLE `Wizyta` (
 --
 
 INSERT INTO `Wizyta` (`Pracownik_nrIdentyfikacji`, `poczatekWizyty`, `koniecWizyty`, `Pacjent_idPacjent`, `idWizyty`) VALUES
-(1, '2026-12-23 11:12:36', '2026-12-16 11:12:36', 6, 1),
-(1, NULL, NULL, 5, 2);
+(1, '2026-12-22 12:59:00', NULL, 48, 6),
+(1, '2026-12-22 12:59:00', NULL, 48, 7),
+(1, '2026-12-15 14:56:00', NULL, 51, 8),
+(1, '2026-12-23 14:56:00', NULL, 51, 9);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `Wyposażenie`
+-- Table structure for table `Wyposazenie`
 --
 
-CREATE TABLE `Wyposażenie` (
-  `idWyposażenie` int(11) NOT NULL,
+CREATE TABLE `Wyposazenie` (
+  `idWyposazenie` int(11) NOT NULL,
   `typ` varchar(45) DEFAULT NULL,
   `nazwa` varchar(45) DEFAULT NULL,
   `status` enum('dostępne','niedostępne') DEFAULT NULL,
@@ -188,6 +191,15 @@ CREATE TABLE `Wyposażenie` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
+-- Dumping data for table `Wyposazenie`
+--
+
+INSERT INTO `Wyposazenie` (`idWyposazenie`, `typ`, `nazwa`, `status`, `dataOstatniegoPrzegladu`, `dataOstatniejNaprawy`, `Producent_idProducent`) VALUES
+(2, 'Lab', 'Swirly', 'dostępne', '2026-12-01', NULL, 1),
+(3, 'Med', 'Swoopy', 'niedostępne', '2026-12-08', NULL, 1),
+(4, 'Med', 'Alfons', 'dostępne', '2026-12-01', '2026-12-16', 1);
+
+--
 -- Indexes for dumped tables
 --
 
@@ -195,7 +207,8 @@ CREATE TABLE `Wyposażenie` (
 -- Indexes for table `Pacjent`
 --
 ALTER TABLE `Pacjent`
-  ADD PRIMARY KEY (`idPacjent`);
+  ADD PRIMARY KEY (`idPacjent`),
+  ADD UNIQUE KEY `PESEL` (`PESEL`);
 
 --
 -- Indexes for table `Pracownik`
@@ -256,10 +269,10 @@ ALTER TABLE `Wizyta`
   ADD KEY `fk_Wizyta_Pacjent1_idx` (`Pacjent_idPacjent`);
 
 --
--- Indexes for table `Wyposażenie`
+-- Indexes for table `Wyposazenie`
 --
-ALTER TABLE `Wyposażenie`
-  ADD PRIMARY KEY (`idWyposażenie`,`Producent_idProducent`),
+ALTER TABLE `Wyposazenie`
+  ADD PRIMARY KEY (`idWyposazenie`,`Producent_idProducent`),
   ADD KEY `fk_Wyposażenie_Producent1_idx` (`Producent_idProducent`);
 
 --
@@ -270,7 +283,7 @@ ALTER TABLE `Wyposażenie`
 -- AUTO_INCREMENT for table `Pacjent`
 --
 ALTER TABLE `Pacjent`
-  MODIFY `idPacjent` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `idPacjent` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT for table `Pracownik`
@@ -282,7 +295,13 @@ ALTER TABLE `Pracownik`
 -- AUTO_INCREMENT for table `Wizyta`
 --
 ALTER TABLE `Wizyta`
-  MODIFY `idWizyty` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `idWizyty` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `Wyposazenie`
+--
+ALTER TABLE `Wyposazenie`
+  MODIFY `idWyposazenie` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables
@@ -293,7 +312,7 @@ ALTER TABLE `Wizyta`
 --
 ALTER TABLE `Raport Naprawy`
   ADD CONSTRAINT `fk_Raport Naprawy_Pracownik1` FOREIGN KEY (`Pracownik_nrIdentyfikacji`) REFERENCES `Pracownik` (`nrIdentyfikacji`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_Raport Naprawy_Wyposażenie1` FOREIGN KEY (`Wyposażenie_idWyposażenie`) REFERENCES `Wyposażenie` (`idWyposażenie`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_Raport Naprawy_Wyposażenie1` FOREIGN KEY (`Wyposażenie_idWyposażenie`) REFERENCES `Wyposazenie` (`idWyposazenie`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 --
 -- Constraints for table `Recepta`
@@ -312,7 +331,7 @@ ALTER TABLE `Rezerwacja Wyposażenia`
 --
 ALTER TABLE `Rezerwacja Wyposażenia_has_Wyposażenie`
   ADD CONSTRAINT `fk_Wyposażenie_has_Rezerwacja Wyposażenia_Rezerwacja Wyposa1` FOREIGN KEY (`Rezerwacja Wyposażenia_idRezerwacja Wyposażenia`) REFERENCES `Rezerwacja Wyposażenia` (`idRezerwacja Wyposażenia`) ON DELETE NO ACTION ON UPDATE NO ACTION,
-  ADD CONSTRAINT `fk_Wyposażenie_has_Rezerwacja Wyposażenia_Wyposażenie` FOREIGN KEY (`Wyposażenie_idWyposażenie`) REFERENCES `Wyposażenie` (`idWyposażenie`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+  ADD CONSTRAINT `fk_Wyposażenie_has_Rezerwacja Wyposażenia_Wyposażenie` FOREIGN KEY (`Wyposażenie_idWyposażenie`) REFERENCES `Wyposazenie` (`idWyposazenie`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 --
 -- Constraints for table `Skierowanie`
@@ -328,9 +347,9 @@ ALTER TABLE `Wizyta`
   ADD CONSTRAINT `fk_Wizyta_Pracownik1` FOREIGN KEY (`Pracownik_nrIdentyfikacji`) REFERENCES `Pracownik` (`nrIdentyfikacji`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 --
--- Constraints for table `Wyposażenie`
+-- Constraints for table `Wyposazenie`
 --
-ALTER TABLE `Wyposażenie`
+ALTER TABLE `Wyposazenie`
   ADD CONSTRAINT `fk_Wyposażenie_Producent1` FOREIGN KEY (`Producent_idProducent`) REFERENCES `Producent` (`idProducent`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 COMMIT;
 
