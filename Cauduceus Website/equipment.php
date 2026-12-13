@@ -79,16 +79,27 @@ if(empty($_GET)){
     $OPmax= $_GET['OPmax'];
     $OPmin= $_GET['OPmin'];
 };
-$sql_base=$sql_base."WHERE `Nazwa` like '%{$name}%' AND `Producent_idProducent` like '{$producent}' AND `Status` like '{$status}' AND `dataOstatniegoPrzegladu` BETWEEN '{$OPmin}' AND '{$OPmax}'  ORDER BY `{$sort}` {$order} ";
+if($OPmax ==""){
+       $OPmax= "9999-12-31";
+}
+if($OPmin ==""){
+    $OPmin= "0000-01-01";
+}
+$sql_base=$sql_base."WHERE `Nazwa` like '%{$name}%' AND `Producent_idProducent` like '{$producent}' AND `Status` like '{$status}'   ORDER BY `{$sort}` {$order} ";
 // echo "{$sql_base}";
 $result= mysqli_query($conn,$sql_base) or die (mysqli_error($conn));
+?>
+<form method="post" action="eqview.php" target="eqviewPopup"
+onsubmit="window.open('', 'eqviewPopup',
+'popup=yes,width=300,height=200,resizable=no,scrollbars=yes,toolbar=no,menubar=no,location=no,status=no');">
+<?php
 echo "<ul>";
 while($row =mysqli_fetch_assoc($result)){
-    echo "<li> {$row['nazwa']} <button class=Viewer onclick='EQWindow({$row['idWyposazenie']})'> View </button>" ;
+    echo "<li> {$row['nazwa']} <button name=ID value='{$row['idWyposazenie']}'> View </button>" ;
 }
 echo "</ul>";
-
 ?>
+</form>
 </div>
 </body>
 </html>
