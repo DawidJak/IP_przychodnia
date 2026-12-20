@@ -11,7 +11,7 @@ $password = "";
 $dbname = "Caduceus";
 $conn = mysqli_connect($servername, $username, $password, $dbname);
 
-
+$chosen = $_POST['chosen'];
 $sql=mysqli_query($conn, "SELECT * FROM `Wyposazenie` ORDER BY `idWyposazenie`");
 ?>
 
@@ -25,15 +25,9 @@ Rezerwacja start:
 Rezerwacja end:
 <input type="date" id="endDate" name="endDate" required>
 <input type="time" id="endTime" name="endTime" required>
-Wybrane Wyposażenie: <br>
 <?php
-while ($row=mysqli_fetch_assoc($sql)){
-    echo "<input type=checkbox name=Equip[] id=Equip value={$row['idWyposazenie']}> {$row['nazwa']} <br>" ;
-}
+echo "<button name=chosen value={$chosen}> Confirm </button>"
 ?>
-<button> Confirm </button>
-</form>
-
 <script>
 (function () {
     const startDate = document.getElementById('startDate');
