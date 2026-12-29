@@ -22,8 +22,7 @@ $sql=mysqli_query($conn, "SELECT * FROM `Wyposazenie` WHERE `idWyposazenie`={$ch
 <?php
 $row=mysqli_fetch_assoc($sql);
 echo "<H1> {$row['nazwa']} </H1>";
-
-echo "<b>Status:</b> <span class={$row['status']}> {$row['status']} </span> <button>Zmień</button>";
+echo "<b>Status:</b> <span class={$row['status']}> {$row['status']} </span> <button onclick='' >Zmień</button>";
 ?>
 <br>
 
